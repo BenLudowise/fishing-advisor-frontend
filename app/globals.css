@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  /* Tackle & sonar palette */
+  --deep-water: #0b1f2a;
+  --dawn-water: #143444;
+  --panel-water: #1b4154;
+  --brass: #e8c547;
+  --brass-dim: #c9a93a;
+  --bobber-red: #c44536;
+  --fog: #f4efe3;
+  --line-gray: #5a7a8c;
+  --line-gray-dim: #3d5868;
+
+  --background: var(--deep-water);
+  --foreground: var(--fog);
+}
+
+@theme inline {
+  --color-deep-water: var(--deep-water);
+  --color-dawn-water: var(--dawn-water);
+  --color-panel-water: var(--panel-water);
+  --color-brass: var(--brass);
+  --color-brass-dim: var(--brass-dim);
+  --color-bobber-red: var(--bobber-red);
+  --color-fog: var(--fog);
+  --color-line-gray: var(--line-gray);
+  --color-line-gray-dim: var(--line-gray-dim);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle ambient depth gradient, like light falling off into deep water */
+.depth-gradient {
+  background: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(232, 197, 71, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--deep-water) 0%, #081621 100%);
+}
+
+/* Sonar marker line down the side of the form */
+.depth-line {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--line-gray-dim) 10%,
+    var(--line-gray-dim) 90%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
+
+/* Visible keyboard focus, accessible against the dark background */
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
